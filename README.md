@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Colectio - Academic Publishing Platform
+
+A modern, clean web application for academic publishing built with Next.js and shadcn/ui.
+
+## Features
+
+- **Consistent Navigation**: Global navbar across all pages for seamless navigation
+- **Journal Creation**: Clean interface for creating new academic journals
+- **Journal Management Dashboard**: Comprehensive dashboard for managing journals with:
+  - Overview statistics (submissions, publications, reviewers, citations)
+  - Submitted papers management with status tracking
+  - Published papers archive
+  - Reviewer assignment and management
+  - Journal settings and configuration
+- **Interactive Peer Review System**: Advanced review interface featuring:
+  - HTML-rendered manuscript display (not PDF)
+  - Text selection and inline commenting
+  - Categorized comments (methodology, clarity, accuracy, suggestions)
+  - Comment highlighting on hover
+  - Decision forms with quality ratings
+  - General and specific feedback sections
+- **Browse Journals**: Explore available journals across different fields
+- **Metadata Management**: Configure journal details including:
+  - Journal name and field of study
+  - Peer review workflow (single-blind, double-blind, open, triple-blind, post-publication)
+  - Publication frequency
+  - ISSN and language settings
+- **Modern UI**: Built with shadcn/ui components for a clean, professional look
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ installed
+- npm or yarn package manager
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Navigation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Home**: [http://localhost:3000](http://localhost:3000)
+- **Create Journal**: [http://localhost:3000/journal/new](http://localhost:3000/journal/new)
+- **Browse Journals**: [http://localhost:3000/journals](http://localhost:3000/journals)
 
-## Learn More
+### Creating and Managing a Journal
 
-To learn more about Next.js, take a look at the following resources:
+1. Navigate to the **Create Journal** page
+2. Fill in the journal details (name, field, peer review workflow, etc.)
+3. Click **Create Journal** to submit the form
+4. You'll be automatically redirected to the **Journal Dashboard** where you can:
+   - View statistics (submissions, publications, reviewers, citations)
+   - Manage submitted papers and assign reviewers
+   - View published papers
+   - Manage your reviewer panel
+   - Configure journal settings
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Peer Review Workflow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. From the **Journal Dashboard**, navigate to the Submissions tab
+2. Click **Review Paper** on any submitted manuscript
+3. The peer review interface opens with:
+   - **Left Panel**: HTML-rendered manuscript (scrollable)
+   - **Right Panel**: Review forms and comments
+4. **Adding Inline Comments**:
+   - Select any text in the manuscript
+   - A comment form appears automatically
+   - Choose a category (Methodology, Clarity, Accuracy, Suggestion, General)
+   - Write your comment and click "Add Comment"
+5. **Comment Management**:
+   - All comments appear in a list below the general comments
+   - Hover over any comment to highlight the corresponding text in the paper
+   - Delete comments by clicking the × button
+6. Complete the review decision form (recommendation, ratings)
+7. Add general comments in the text area
+8. Click **Submit Review** to finalize
 
-## Deploy on Vercel
+## Tech Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui
+- **Language**: TypeScript
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```
+colectio/
+├── app/
+│   ├── journal/
+│   │   ├── [id]/
+│   │   │   └── page.tsx    # Journal dashboard/management
+│   │   └── new/
+│   │       └── page.tsx    # Journal creation page
+│   ├── journals/
+│   │   └── page.tsx        # Browse journals page
+│   ├── review/
+│   │   └── [id]/
+│   │       └── page.tsx    # Peer review interface
+│   ├── page.tsx            # Home page
+│   └── layout.tsx          # Root layout (includes navbar)
+├── components/
+│   ├── navbar.tsx          # Global navigation component
+│   └── ui/                 # shadcn/ui components
+└── lib/
+    └── utils.ts            # Utility functions
+```
+
+## Development
+
+```bash
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+```
+
+## License
+
+MIT
